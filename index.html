@@ -6,6 +6,58 @@
   <meta name="description" content="Rousong 的個人部落格，收錄學習筆記與練習作品。">
   <title>Rousong</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .home-more > summary {
+      display: block;
+      width: fit-content;
+      margin-inline: auto;
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .home-more > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .home-more > summary:focus-visible {
+      outline: none;
+      text-decoration-thickness: 0.18em;
+    }
+
+    .home-more[open] > summary {
+      display: none;
+    }
+
+    .home-more nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1.75rem;
+      margin: 0;
+    }
+
+    .home-more nav a {
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+      text-underline-offset: 0.25em;
+    }
+
+    .home-more nav a:hover,
+    .home-more nav a:focus-visible {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .home-more nav a:focus-visible {
+      outline: none;
+      text-decoration-thickness: 0.14em;
+    }
+  </style>
   <script src="theme.js" defer></script>
 </head>
 <body>

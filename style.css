@@ -187,37 +187,6 @@ h1 {
   color: var(--muted);
 }
 
-.home-more summary {
-  width: fit-content;
-  margin-inline: auto;
-  color: var(--accent);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-  cursor: pointer;
-  list-style: none;
-}
-
-.home-more summary::-webkit-details-marker {
-  display: none;
-}
-
-.home-more[open] > summary {
-  display: none;
-}
-
-.home-more-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.6rem 1.5rem;
-}
-
-.home-more-links a {
-  font-weight: 600;
-  text-underline-offset: 0.25em;
-}
-
 .year-group {
   display: grid;
   grid-template-columns: 4.25rem minmax(0, 1fr);
