@@ -342,6 +342,86 @@ h1 {
   border-radius: 0.75rem;
 }
 
+.feedback-page {
+  width: min(52rem, calc(100% - 2rem));
+  padding-block: clamp(4.5rem, 11vw, 7rem) 3.5rem;
+  text-align: center;
+}
+
+.feedback-page h1 {
+  font-size: clamp(2.75rem, 7vw, 4.75rem);
+}
+
+.feedback-intro {
+  margin: clamp(1.6rem, 6vw, 4rem) 0 clamp(2rem, 6vw, 3rem);
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2.1vw, 1.35rem);
+  line-height: 1.9;
+}
+
+.feedback-flowers {
+  display: block;
+  width: min(100%, 40rem);
+  height: auto;
+  margin-inline: auto;
+}
+
+.feedback-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.85rem;
+}
+
+.feedback-form label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.feedback-form textarea {
+  width: 100%;
+  min-height: 6.5rem;
+  padding: 0.85rem 1rem;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+}
+
+.feedback-form textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.feedback-hint {
+  grid-column: 1 / -1;
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.feedback-form button {
+  padding: 0.85rem 1.4rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: var(--accent);
+  color: var(--background);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.feedback-form button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .prose p:not(.post-date) {
   max-width: 40rem;
   margin-block: 1rem;
@@ -361,5 +441,9 @@ h1 {
   .year-group {
     grid-template-columns: 1fr;
     gap: 0.1rem;
+  }
+
+  .feedback-form {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
