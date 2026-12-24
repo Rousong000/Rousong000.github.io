@@ -187,8 +187,33 @@ h1 {
   color: var(--muted);
 }
 
-.home a {
+.home-more summary {
+  width: fit-content;
+  margin-inline: auto;
   color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.home-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.home-more[open] > summary {
+  display: none;
+}
+
+.home-more-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.5rem;
+}
+
+.home-more-links a {
   font-weight: 600;
   text-underline-offset: 0.25em;
 }
@@ -305,6 +330,31 @@ h1 {
   text-underline-offset: 0.25em;
 }
 
+.playlist-page > h1 {
+  margin-bottom: 1.25rem;
+}
+
+.playlist-page > iframe {
+  display: block;
+}
+
+.playlist-words {
+  max-width: 40rem;
+  margin: 0 0 1rem;
+  line-height: 1.85;
+  white-space: pre-line;
+}
+
+.playlist-words:empty {
+  display: none;
+}
+
+.playlist-divider {
+  margin: 1.75rem 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
 .back-link {
   display: inline-block;
   margin-bottom: 1.25rem;
@@ -313,6 +363,14 @@ h1 {
 
 .post-date {
   margin: 0 0 2rem;
+}
+
+.about-photo {
+  display: block;
+  width: min(100%, 13rem);
+  height: auto;
+  margin-bottom: 1.25rem;
+  border-radius: 0.75rem;
 }
 
 .prose p:not(.post-date) {

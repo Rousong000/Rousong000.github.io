@@ -14,9 +14,9 @@
     <div class="header-inner">
       <a class="brand" href="../index.html" aria-label="Rousong 首頁">~/rousong<span aria-hidden="true"></span></a>
       <nav aria-label="主選單">
-        <a href="../about.html">關於</a>
         <a href="index.html" aria-current="page">文章</a>
-        <a href="../playlists.html">歌單</a>
+        <a href="../playlists.html">解藥</a>
+        <a href="../about.html">關於</a>
         <button class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" title="深色模式" hidden>
           <span aria-hidden="true"></span>
         </button>
@@ -26,9 +26,27 @@
 
   <main id="main" class="page">
     <h1>文章</h1>
-    <p class="page-intro">學習、實作與日常筆記。</p>
+    <!-- <p class="page-intro">學習、實作與日常筆記。</p> -->
 
     <!-- 新增文章時，複製一個 li，再修改連結、標題和日期。 -->
+     <section class="year-group" aria-labelledby="year-2027">
+      <h2 id="year-2027">2027</h2>
+      <ul class="post-list">
+        <li>
+          <a href="first-post.html">
+            <span>我的第一篇部落格文章</span>
+            <time datetime="2027-12-24">12 月 24 日</time>
+          </a>
+        </li>
+        <!-- <li>
+          <a href="html-notes.html">
+            <span>HTML 練習筆記：從一個頁面開始</span>
+            <time datetime="2026-12-18">12 月 18 日</time>
+          </a>
+        </li> -->
+      </ul>
+    </section>
+
     <section class="year-group" aria-labelledby="year-2026">
       <h2 id="year-2026">2026</h2>
       <ul class="post-list">
@@ -38,16 +56,16 @@
             <time datetime="2026-12-24">12 月 24 日</time>
           </a>
         </li>
-        <li>
+        <!-- <li>
           <a href="html-notes.html">
             <span>HTML 練習筆記：從一個頁面開始</span>
             <time datetime="2026-12-18">12 月 18 日</time>
           </a>
-        </li>
+        </li> -->
       </ul>
     </section>
 
-    <section class="year-group" aria-labelledby="year-2025">
+    <!-- <section class="year-group" aria-labelledby="year-2025">
       <h2 id="year-2025">2025</h2>
       <ul class="post-list">
         <li>
@@ -63,7 +81,7 @@
           </a>
         </li>
       </ul>
-    </section>
+    </section> -->
   </main>
 
   <footer class="site-footer">© 2026 Rousong</footer>
