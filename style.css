@@ -107,11 +107,46 @@ a:hover {
   text-decoration: none;
 }
 
-.brand span {
+.brand-path {
+  max-inline-size: 100%;
+  font-size: clamp(0.8125rem, 3.6vw, 1.05rem);
+}
+
+.brand-name {
+  white-space: nowrap;
+}
+
+.brand-path .brand-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.brand-article {
+  flex-wrap: wrap;
+  gap: 0.3rem 0;
+}
+
+.brand-prefix {
+  overflow-wrap: anywhere;
+}
+
+.brand-article-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-inline-size: 100%;
+}
+
+.brand-cursor {
+  flex: none;
   width: 0.48rem;
   height: 0.85rem;
   border-radius: 1px;
   background: var(--cursor);
+}
+
+.brand-path + nav {
+  margin-inline-start: auto;
 }
 
 .site-header nav {
@@ -292,8 +327,7 @@ h1 {
 
 .post-list time,
 .post-date,
-.site-footer,
-.back-link {
+.site-footer {
   color: var(--muted);
   font-size: 0.9rem;
 }
@@ -391,7 +425,10 @@ h1 {
 .back-link {
   display: inline-block;
   margin-bottom: 1.25rem;
-  text-underline-offset: 0.2em;
+  color: var(--muted);
+  font-size: 1.625rem;
+  line-height: 1;
+  text-decoration: none;
 }
 
 .post-date {

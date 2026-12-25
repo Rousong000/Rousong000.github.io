@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Rousong 的個人部落格，收錄學習筆記與練習作品。">
   <title>Rousong</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=brand-path-1">
   <style>
     .home-more > summary {
       display: block;
@@ -34,15 +34,11 @@
 
     .home-gate {
       display: grid;
-      width: min(100%, 19rem);
+      position: relative;
+      inset-inline-start: 1rem;
+      width: min(calc(100% - 2rem), 19rem);
       margin-inline: auto;
       gap: 0.45rem;
-    }
-
-    .home-gate label {
-      color: var(--muted);
-      font-size: 0.9375rem;
-      text-align: left;
     }
 
     .home-gate-controls {
@@ -51,32 +47,48 @@
       gap: 0.5rem;
     }
 
-    .home-gate input,
-    .home-gate button {
-      min-height: 2.75rem;
-      padding: 0.45rem 0.7rem;
-      border-radius: 0.45rem;
-      font: inherit;
-    }
-
     .home-gate input {
       min-width: 0;
-      border: 1px solid var(--line);
-      background: var(--background);
+      padding: 0.45rem 0.125rem;
+      border: 0;
+      border-bottom: 1px solid var(--muted);
+      border-radius: 0;
+      background: transparent;
       color: var(--text);
+      font: inherit;
     }
 
     .home-gate input:focus {
       outline: none;
-      border-color: var(--muted);
+      border-bottom-width: 2px;
     }
 
     .home-gate button {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0;
       border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 1.375rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .home-gate button:active {
       background: var(--accent);
       color: var(--background);
-      font-weight: 650;
-      cursor: pointer;
+    }
+
+    @media (hover: hover) {
+      .home-gate button:hover {
+        background: var(--accent);
+        color: var(--background);
+      }
     }
 
     .home-gate-status {
@@ -120,12 +132,16 @@
     }
   </style>
   <script src="theme.js" defer></script>
+  <script src="brand.js?v=brand-last-segment-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html" aria-current="page" aria-label="Rousong 首頁">~/rousong<span aria-hidden="true"></span></a>
+      <a class="brand" href="index.html" aria-current="page" aria-label="Rousong 首頁">
+        <span class="brand-name">~/苜蓿巷三號/</span>
+        <span class="brand-cursor" aria-hidden="true"></span>
+      </a>
       <nav aria-label="主選單">
         <a href="about.html">關於</a>
         <button class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" title="深色模式" hidden>
@@ -142,10 +158,9 @@
       <details class="home-more">
         <summary>了解更多</summary>
         <form class="home-gate" hidden>
-          <label for="home-passphrase"></label>
           <div class="home-gate-controls">
-            <input id="home-passphrase" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="home-gate-status">
-            <button type="submit">-></button>
+            <input id="home-passphrase" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-label="通關密語" aria-describedby="home-gate-status">
+            <button type="submit" aria-label="確認通關密語">→</button>
           </div>
           <div class="home-gate-status" id="home-gate-status" role="status"></div>
         </form>
@@ -195,6 +210,13 @@
       homeGate.hidden = true;
       homeMoreLinks.hidden = false;
       homeMoreLinks.focus();
+
+      const homeBrand = document.querySelector(".brand");
+      const name = homeBrand.querySelector(".brand-name");
+      const path = "~/苜蓿巷三號/Rousong/";
+      name.textContent = path;
+      homeBrand.classList.add("brand-path");
+      window.animateBrand?.(homeBrand);
     });
 
     homeGate.hidden = false;
