@@ -5,31 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Rousong 的個人部落格，收錄學習筆記與練習作品。">
   <title>Rousong</title>
-  <link rel="stylesheet" href="style.css?v=brand-path-1">
+  <link rel="stylesheet" href="style.css?v=breadcrumb-3">
   <style>
-    .home-more > summary {
-      display: block;
-      width: fit-content;
-      margin-inline: auto;
+    .home-more-link {
       color: var(--accent);
       font-weight: 600;
       text-decoration: underline;
       text-underline-offset: 0.25em;
-      cursor: pointer;
-      list-style: none;
-    }
-
-    .home-more > summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .home-more > summary:focus-visible {
-      outline: none;
-      text-decoration-thickness: 0.18em;
-    }
-
-    .home-more[open] > summary {
-      display: none;
     }
 
     .home-gate {
@@ -132,16 +114,24 @@
     }
   </style>
   <script src="theme.js" defer></script>
-  <script src="brand.js?v=brand-last-segment-1" defer></script>
+  <script src="brand.js?v=breadcrumb-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html" aria-current="page" aria-label="Rousong 首頁">
-        <span class="brand-name">~/苜蓿巷三號/</span>
-        <span class="brand-cursor" aria-hidden="true"></span>
-      </a>
+      <div class="brand" role="navigation" aria-label="網站路徑">
+        <span aria-hidden="true">~</span>
+        <span class="brand-part">
+          <span class="brand-slash" aria-hidden="true">/</span>
+          <span class="brand-name"><a href="index.html" aria-current="page">苜蓿巷三號</a><span class="brand-trailing-slash" aria-hidden="true">/</span></span>
+          <span class="brand-cursor" aria-hidden="true"></span>
+        </span>
+        <span class="brand-part" id="home-rousong-crumb" hidden>
+          <span class="brand-slash" aria-hidden="true">/</span>
+          <span class="brand-name"><a href="index.html?folder=rousong">Rousong</a><span aria-hidden="true">/</span></span>
+        </span>
+      </div>
       <nav aria-label="主選單">
         <a href="about.html">關於</a>
         <button class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" title="深色模式" hidden>
@@ -155,22 +145,22 @@
     <div>
       <h1>苜蓿巷三號</h1>
       <p>Je pense, donc je suis — René Descartes</p>
-      <details class="home-more">
-        <summary>了解更多</summary>
-        <form class="home-gate" hidden>
+      <a class="home-more-link" href="index.html?folder=rousong">了解更多</a>
+      <div class="home-more" hidden>
+        <form class="home-gate">
           <div class="home-gate-controls">
             <input id="home-passphrase" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-label="通關密語" aria-describedby="home-gate-status">
             <button type="submit" aria-label="確認通關密語">→</button>
           </div>
           <div class="home-gate-status" id="home-gate-status" role="status"></div>
         </form>
-        <noscript><p>請啟用 JavaScript 來輸入通關密語。</p></noscript>
         <nav class="home-more-links" aria-label="更多內容" tabindex="-1" hidden>
           <a href="posts/index.html">文章</a>
           <a href="playlists.html">我覺得好聽的</a>
           <a href="feedback.html">怎麼說</a>
         </nav>
-      </details>
+      </div>
+      <noscript><p>請啟用 JavaScript 來輸入通關密語。</p></noscript>
     </div>
   </main>
 
@@ -181,14 +171,10 @@
     const homePassphrase = homeGate.querySelector("input");
     const homeGateStatus = homeGate.querySelector(".home-gate-status");
     const homeMoreLinks = homeMore.querySelector(".home-more-links");
+    const homeBrand = document.querySelector(".brand");
+    const homeRousongCrumb = document.querySelector("#home-rousong-crumb");
+    const inRousong = new URLSearchParams(window.location.search).get("folder") === "rousong";
     const expectedPassphrase = ".";
-
-    homeMore.addEventListener("toggle", () => {
-      if (homeMore.open) {
-        const target = homeGate.hidden ? homeMoreLinks : homePassphrase;
-        target.focus();
-      }
-    });
 
     homePassphrase.addEventListener("input", () => {
       homePassphrase.removeAttribute("aria-invalid");
@@ -210,16 +196,18 @@
       homeGate.hidden = true;
       homeMoreLinks.hidden = false;
       homeMoreLinks.focus();
-
-      const homeBrand = document.querySelector(".brand");
-      const name = homeBrand.querySelector(".brand-name");
-      const path = "~/苜蓿巷三號/Rousong/";
-      name.textContent = path;
-      homeBrand.classList.add("brand-path");
-      window.animateBrand?.(homeBrand);
     });
 
-    homeGate.hidden = false;
+    if (inRousong) {
+      homeBrand.querySelector('[aria-current="page"]').removeAttribute("aria-current");
+      homeRousongCrumb.querySelector("a").setAttribute("aria-current", "page");
+      homeRousongCrumb.hidden = false;
+      homeRousongCrumb.append(homeBrand.querySelector(".brand-cursor"));
+      homeBrand.classList.add("brand-path");
+      document.querySelector(".home-more-link").hidden = true;
+      homeMore.hidden = false;
+      homePassphrase.focus({ preventScroll: true });
+    }
   </script>
 </body>
 </html>

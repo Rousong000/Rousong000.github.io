@@ -4,26 +4,24 @@ function animateBrand(brand) {
   }
   if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
 
-  const name = brand.querySelector(".brand-name");
   const cursor = brand.querySelector(".brand-cursor");
-  const text = name.firstChild;
+  const name = cursor.previousElementSibling;
+  const link = name.querySelector("a");
+  const text = link.firstChild;
   const range = document.createRange();
-  range.selectNodeContents(name);
+  range.selectNodeContents(text);
 
   if (range.getClientRects().length !== 1) return;
 
-  const segmentStart = name.hasAttribute("data-article-title")
-    ? 0
-    : text.data.replace(/\/$/, "").lastIndexOf("/") + 1;
   const width = name.getBoundingClientRect().width;
-  let end = segmentStart;
-  range.setEnd(text, end);
-  const positions = [range.getBoundingClientRect().width];
-  for (const character of text.data.slice(segmentStart)) {
+  const positions = [0];
+  let end = 0;
+  for (const character of text.data) {
     end += character.length;
     range.setEnd(text, end);
     positions.push(range.getBoundingClientRect().width);
   }
+  if (link.nextElementSibling) positions.push(width);
 
   if (positions.length < 2) return;
 

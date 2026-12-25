@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="分享你對 Rousong 網站的想法。">
   <title>怎麼說 | Rousong</title>
-  <link rel="stylesheet" href="style.css?v=brand-path-1">
+  <link rel="stylesheet" href="style.css?v=breadcrumb-3">
   <style>
     .feedback-page {
       text-align: center;
@@ -19,17 +19,23 @@
     }
   </style>
   <script src="theme.js" defer></script>
-  <script src="brand.js?v=brand-last-segment-1" defer></script>
+  <script src="brand.js?v=breadcrumb-1" defer></script>
   <script src="menu.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand brand-path" href="index.html" aria-label="Rousong 首頁">
-        <span class="brand-name">~/苜蓿巷三號/Rousong/怎麼說</span>
-        <span class="brand-cursor" aria-hidden="true"></span>
-      </a>
+      <div class="brand brand-path" role="navigation" aria-label="網站路徑">
+        <span aria-hidden="true">~</span>
+        <span class="brand-part"><span class="brand-slash" aria-hidden="true">/</span><a href="index.html">苜蓿巷三號</a></span>
+        <span class="brand-part"><span class="brand-slash" aria-hidden="true">/</span><a href="index.html?folder=rousong">Rousong</a></span>
+        <span class="brand-part">
+          <span class="brand-slash" aria-hidden="true">/</span>
+          <span class="brand-name"><a href="#main" aria-current="page">怎麼說</a></span>
+          <span class="brand-cursor" aria-hidden="true"></span>
+        </span>
+      </div>
       <nav aria-label="主選單">
         <details class="site-menu">
           <summary aria-label="網站選單">
