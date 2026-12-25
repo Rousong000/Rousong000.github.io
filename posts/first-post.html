@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>我的第一篇部落格文章 | Rousong</title>
-  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../style.css?v=site-menu-1">
   <script src="../theme.js" defer></script>
+  <script src="../menu.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -13,10 +14,17 @@
     <div class="header-inner">
       <a class="brand" href="../index.html" aria-label="Rousong 首頁">~/rousong<span aria-hidden="true"></span></a>
       <nav aria-label="主選單">
-        <a href="index.html">文章</a>
-        <a href="../playlists.html">我覺得好聽的</a>
-        <a href="../feedback.html">怎麼說</a>
-        <a href="../about.html">關於</a>
+        <details class="site-menu">
+          <summary aria-label="網站選單">
+            <span class="site-menu-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="site-menu-links">
+            <a href="index.html">文章</a>
+            <a href="../playlists.html">我覺得好聽的</a>
+            <a href="../feedback.html">怎麼說</a>
+            <a href="../about.html?menu=inside">關於</a>
+          </div>
+        </details>
         <button class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" title="深色模式" hidden>
           <span aria-hidden="true"></span>
         </button>
@@ -27,10 +35,10 @@
   <main id="main" class="page prose">
     <a class="back-link" href="index.html">回文章列表</a>
     <article>
-      <h1>我的第一篇部落格文章</h1>
-      <p class="post-date"><time datetime="2027-12-24">2027 年 12 月 24 日</time></p>
-      <p>這是一篇示範文章。第一篇可以從「為什麼想寫部落格」開始，順便記下未來想整理的主題。</p>
-      <h2>我想在這裡寫什麼</h2>
+      <h1>給苜蓿巷三號秘密巢穴</h1>
+      <p class="post-date"><time datetime="2026-12-24">2026 年 12 月 24 日</time></p>
+      <p>一直想擁有一個能讓我輸出的地方，</p>
+      <h2>想留下什麼</h2>
       <p>挑一個最近遇到的問題，記下當時的想法、試過的方法，以及最後學到的一件事。</p>
     </article>
   </main>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="分享你對 Rousong 網站的想法。">
   <title>怎麼說 | Rousong</title>
-  <link rel="stylesheet" href="style.css?v=feedback-flowers-1">
+  <link rel="stylesheet" href="style.css?v=site-menu-1">
   <style>
     .feedback-page {
       text-align: center;
@@ -19,6 +19,7 @@
     }
   </style>
   <script src="theme.js" defer></script>
+  <script src="menu.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -26,10 +27,17 @@
     <div class="header-inner">
       <a class="brand" href="index.html" aria-label="Rousong 首頁">~/rousong<span aria-hidden="true"></span></a>
       <nav aria-label="主選單">
-        <a href="posts/index.html">文章</a>
-        <a href="playlists.html">我覺得好聽的</a>
-        <a href="feedback.html" aria-current="page">怎麼說</a>
-        <a href="about.html">關於</a>
+        <details class="site-menu">
+          <summary aria-label="網站選單">
+            <span class="site-menu-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="site-menu-links">
+            <a href="posts/index.html">文章</a>
+            <a href="playlists.html">我覺得好聽的</a>
+            <a href="feedback.html" aria-current="page">怎麼說</a>
+            <a href="about.html?menu=inside">關於</a>
+          </div>
+        </details>
         <button class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" title="深色模式" hidden>
           <span aria-hidden="true"></span>
         </button>

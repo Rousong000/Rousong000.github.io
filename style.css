@@ -118,6 +118,10 @@ a:hover {
   gap: clamp(0.6rem, 3vw, 1.4rem);
 }
 
+.site-header nav:has(> .site-menu) {
+  gap: 0.5rem;
+}
+
 .site-header nav a {
   font-size: 0.9375rem;
   text-decoration: none;
@@ -128,6 +132,66 @@ a:hover {
 .site-header nav a:hover {
   text-decoration: underline;
   text-underline-offset: 0.25em;
+}
+
+.site-menu {
+  position: relative;
+}
+
+.site-menu > summary {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 0.45rem;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.site-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-menu > summary:hover,
+.site-menu[open] > summary {
+  color: var(--accent);
+}
+
+.site-menu-icon {
+  width: 1.2rem;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  box-shadow: 0 -6px currentColor, 0 6px currentColor;
+}
+
+.site-menu-links {
+  position: absolute;
+  z-index: 10;
+  inset-block-start: calc(100% + 0.35rem);
+  inset-inline-end: 0;
+  min-width: 10.5rem;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--header);
+  box-shadow: 0 0.55rem 1.4rem rgb(0 0 0 / 0.18);
+}
+
+.site-menu:not([open]) .site-menu-links {
+  display: none;
+}
+
+.site-header .site-menu-links a {
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.3rem;
+}
+
+.site-menu-links a[aria-current="page"] {
+  color: var(--accent);
 }
 
 .theme-toggle {

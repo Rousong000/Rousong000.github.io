@@ -32,12 +32,69 @@
       display: none;
     }
 
+    .home-gate {
+      display: grid;
+      width: min(100%, 19rem);
+      margin-inline: auto;
+      gap: 0.45rem;
+    }
+
+    .home-gate label {
+      color: var(--muted);
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+
+    .home-gate-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.5rem;
+    }
+
+    .home-gate input,
+    .home-gate button {
+      min-height: 2.75rem;
+      padding: 0.45rem 0.7rem;
+      border-radius: 0.45rem;
+      font: inherit;
+    }
+
+    .home-gate input {
+      min-width: 0;
+      border: 1px solid var(--line);
+      background: var(--background);
+      color: var(--text);
+    }
+
+    .home-gate input:focus {
+      outline: none;
+      border-color: var(--muted);
+    }
+
+    .home-gate button {
+      border: 0;
+      background: var(--accent);
+      color: var(--background);
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .home-gate-status {
+      color: var(--accent);
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
     .home-more nav {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 0.5rem 1.75rem;
       margin: 0;
+    }
+
+    .home-more nav:focus {
+      outline: none;
     }
 
     .home-more nav a {
@@ -56,6 +113,10 @@
     .home-more nav a:focus-visible {
       outline: none;
       text-decoration-thickness: 0.14em;
+    }
+
+    .home-more > [hidden] {
+      display: none;
     }
   </style>
   <script src="theme.js" defer></script>
@@ -76,11 +137,20 @@
 
   <main id="main" class="page home">
     <div>
-      <h1>Rousong</h1>
+      <h1>苜蓿巷三號</h1>
       <p>Je pense, donc je suis — René Descartes</p>
       <details class="home-more">
         <summary>了解更多</summary>
-        <nav class="home-more-links" aria-label="更多內容">
+        <form class="home-gate" hidden>
+          <label for="home-passphrase"></label>
+          <div class="home-gate-controls">
+            <input id="home-passphrase" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="home-gate-status">
+            <button type="submit">-></button>
+          </div>
+          <div class="home-gate-status" id="home-gate-status" role="status"></div>
+        </form>
+        <noscript><p>請啟用 JavaScript 來輸入通關密語。</p></noscript>
+        <nav class="home-more-links" aria-label="更多內容" tabindex="-1" hidden>
           <a href="posts/index.html">文章</a>
           <a href="playlists.html">我覺得好聽的</a>
           <a href="feedback.html">怎麼說</a>
@@ -92,12 +162,42 @@
   <footer class="site-footer">© 2026 Rousong</footer>
   <script>
     const homeMore = document.querySelector(".home-more");
+    const homeGate = homeMore.querySelector(".home-gate");
+    const homePassphrase = homeGate.querySelector("input");
+    const homeGateStatus = homeGate.querySelector(".home-gate-status");
+    const homeMoreLinks = homeMore.querySelector(".home-more-links");
+    const expectedPassphrase = ".";
 
     homeMore.addEventListener("toggle", () => {
       if (homeMore.open) {
-        homeMore.querySelector(".home-more-links a").focus();
+        const target = homeGate.hidden ? homeMoreLinks : homePassphrase;
+        target.focus();
       }
     });
+
+    homePassphrase.addEventListener("input", () => {
+      homePassphrase.removeAttribute("aria-invalid");
+      homeGateStatus.textContent = "";
+    });
+
+    homeGate.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (homePassphrase.value.trim() !== expectedPassphrase) {
+        homePassphrase.setAttribute("aria-invalid", "true");
+        homeGateStatus.textContent = "不太對";
+        homePassphrase.focus();
+        homePassphrase.select();
+        return;
+      }
+
+      homePassphrase.value = "";
+      homeGate.hidden = true;
+      homeMoreLinks.hidden = false;
+      homeMoreLinks.focus();
+    });
+
+    homeGate.hidden = false;
   </script>
 </body>
 </html>

@@ -4,8 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>關於 | Rousong</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=site-menu-1">
+  <style>
+    .about-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.3rem 0.8rem;
+    }
+
+    .about-heading h1 {
+      margin: 0;
+    }
+
+    .about-origin {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
   <script src="theme.js" defer></script>
+  <script src="menu.js?v=about-context-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -13,10 +31,17 @@
     <div class="header-inner">
       <a class="brand" href="index.html" aria-label="Rousong 首頁">~/rousong<span aria-hidden="true"></span></a>
       <nav aria-label="主選單">
-        <a href="posts/index.html">文章</a>
-        <a href="playlists.html">我覺得好聽的</a>
-        <a href="feedback.html">怎麼說</a>
-        <a href="about.html" aria-current="page">關於</a>
+        <details class="site-menu" data-menu-context="inside" hidden>
+          <summary aria-label="網站選單">
+            <span class="site-menu-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="site-menu-links">
+            <a href="posts/index.html">文章</a>
+            <a href="playlists.html">我覺得好聽的</a>
+            <a href="feedback.html">怎麼說</a>
+            <a href="about.html?menu=inside" aria-current="page">關於</a>
+          </div>
+        </details>
         <button class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" title="深色模式" hidden>
           <span aria-hidden="true"></span>
         </button>
@@ -26,7 +51,10 @@
 
   <main id="main" class="page prose">
     <img class="about-photo" src="images/about-photo.jpg" width="821" height="939" alt="藍色毛絨玩偶">
-    <h1>關於它</h1>
+    <div class="about-heading">
+      <h1>關於它</h1>
+      <!-- <span class="about-origin">來自苜蓿巷三號</span> -->
+    </div>
     <p>腦容量有限，只好借助大家的力量，讓那些出現在生活的美好在這裡被記住吧！</p>
     <p>不定期更新，內容時而有意思，時而只想跟這個世界說說話罷了，無關全世界緊要。</p>
     <p>友善環境，包容你、我、他.......</p>
