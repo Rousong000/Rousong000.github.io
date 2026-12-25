@@ -145,7 +145,7 @@
     <div>
       <h1>苜蓿巷三號</h1>
       <p>Je pense, donc je suis — René Descartes</p>
-      <a class="home-more-link" href="index.html?folder=rousong">了解更多</a>
+      <a class="home-more-link" href="index.html?folder=passphrase">了解更多</a>
       <div class="home-more" hidden>
         <form class="home-gate">
           <div class="home-gate-controls">
@@ -173,8 +173,30 @@
     const homeMoreLinks = homeMore.querySelector(".home-more-links");
     const homeBrand = document.querySelector(".brand");
     const homeRousongCrumb = document.querySelector("#home-rousong-crumb");
-    const inRousong = new URLSearchParams(window.location.search).get("folder") === "rousong";
+    const homeFolder = new URLSearchParams(window.location.search).get("folder");
+    const inRousong = homeFolder === "rousong";
+    const rousongSessionKey = "rousong-directory-unlocked";
     const expectedPassphrase = ".";
+
+    function showRousongDirectory() {
+      homeGate.hidden = true;
+      homeMoreLinks.hidden = false;
+      homeBrand.querySelector('[aria-current="page"]').removeAttribute("aria-current");
+      homeRousongCrumb.querySelector("a").setAttribute("aria-current", "page");
+      homeRousongCrumb.hidden = false;
+      homeRousongCrumb.append(homeBrand.querySelector(".brand-cursor"));
+      homeBrand.classList.add("brand-path");
+      window.animateBrand?.(homeBrand);
+      homeMoreLinks.focus({ preventScroll: true });
+    }
+
+    function hasRousongSession() {
+      try {
+        return sessionStorage.getItem(rousongSessionKey) === "true";
+      } catch {
+        return false;
+      }
+    }
 
     homePassphrase.addEventListener("input", () => {
       homePassphrase.removeAttribute("aria-invalid");
@@ -193,20 +215,27 @@
       }
 
       homePassphrase.value = "";
-      homeGate.hidden = true;
-      homeMoreLinks.hidden = false;
-      homeMoreLinks.focus();
+      try {
+        sessionStorage.setItem(rousongSessionKey, "true");
+      } catch {
+        showRousongDirectory();
+        return;
+      }
+      if (inRousong) {
+        showRousongDirectory();
+      } else {
+        window.location.replace("index.html?folder=rousong");
+      }
     });
 
-    if (inRousong) {
-      homeBrand.querySelector('[aria-current="page"]').removeAttribute("aria-current");
-      homeRousongCrumb.querySelector("a").setAttribute("aria-current", "page");
-      homeRousongCrumb.hidden = false;
-      homeRousongCrumb.append(homeBrand.querySelector(".brand-cursor"));
-      homeBrand.classList.add("brand-path");
+    if (inRousong || homeFolder === "passphrase") {
       document.querySelector(".home-more-link").hidden = true;
       homeMore.hidden = false;
-      homePassphrase.focus({ preventScroll: true });
+      if (inRousong && hasRousongSession()) {
+        showRousongDirectory();
+      } else {
+        homePassphrase.focus({ preventScroll: true });
+      }
     }
   </script>
 </body>
