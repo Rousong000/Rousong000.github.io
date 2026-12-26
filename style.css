@@ -553,11 +553,8 @@ h1 {
 
   .brand {
     gap: 0.2rem 0;
-    line-height: 1.25;
-  }
-
-  .brand-path {
     font-size: 0.8125rem;
+    line-height: 1.25;
   }
 
   .site-header nav:has(> .site-menu) {
