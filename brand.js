@@ -6,6 +6,8 @@ function animateBrand(brand) {
 
   const cursor = brand.querySelector(".brand-cursor");
   const name = cursor.previousElementSibling;
+  if (name.hasAttribute("data-static-brand-name")) return;
+
   const link = name.querySelector("a");
   const text = link.firstChild;
   const range = document.createRange();

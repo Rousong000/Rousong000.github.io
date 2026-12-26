@@ -14,13 +14,20 @@
       text-underline-offset: 0.25em;
     }
 
+    body:not([data-view="home"]) .home-more-link {
+      display: none;
+    }
+
     .home-gate {
-      display: grid;
+      display: none;
       position: relative;
       inset-inline-start: 1rem;
       width: min(calc(100% - 2rem), 19rem);
       margin-inline: auto;
-      gap: 0.45rem;
+    }
+
+    body[data-view="login"] .home-gate {
+      display: grid;
     }
 
     .home-gate-controls {
@@ -74,17 +81,24 @@
     }
 
     .home-gate-status {
+      position: absolute;
+      inset-block-start: calc(100% + 0.45rem);
+      inset-inline: 0;
       color: var(--accent);
       font-size: 0.9rem;
       text-align: left;
     }
 
     .home-more nav {
-      display: flex;
+      display: none;
       flex-wrap: wrap;
       justify-content: center;
       gap: 0.5rem 1.75rem;
       margin: 0;
+    }
+
+    body[data-view="directory"] .home-more-links {
+      display: flex;
     }
 
     .home-more nav:focus {
@@ -109,14 +123,14 @@
       text-decoration-thickness: 0.14em;
     }
 
-    .home-more > [hidden] {
+    .home-gate-status:empty {
       display: none;
     }
   </style>
   <script src="theme.js" defer></script>
-  <script src="brand.js?v=breadcrumb-1" defer></script>
+  <script src="brand.js?v=breadcrumb-password-1" defer></script>
 </head>
-<body>
+<body data-view="home">
   <a class="skip-link" href="#main">跳到主要內容</a>
   <header class="site-header">
     <div class="header-inner">
@@ -145,96 +159,53 @@
     <div>
       <h1>苜蓿巷三號</h1>
       <p>Je pense, donc je suis — René Descartes</p>
-      <a class="home-more-link" href="index.html?folder=passphrase">了解更多</a>
-      <div class="home-more" hidden>
-        <form class="home-gate">
+      <a class="home-more-link" href="index.html?folder=login">了解更多</a>
+      <div class="home-more">
+        <form class="home-gate" method="post" action="/login">
           <div class="home-gate-controls">
-            <input id="home-passphrase" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-label="通關密語" aria-describedby="home-gate-status">
-            <button type="submit" aria-label="確認通關密語">→</button>
+            <input id="home-username" name="username" type="text" placeholder="Username" maxlength="64" autocomplete="username" autocapitalize="none" spellcheck="false" required aria-label="用戶名" aria-describedby="home-gate-status">
+            <button type="submit" aria-label="確認用戶名">→</button>
           </div>
-          <div class="home-gate-status" id="home-gate-status" role="status"></div>
+          <div class="home-gate-status" id="home-gate-status" role="status"><!-- login-status --></div>
         </form>
-        <nav class="home-more-links" aria-label="更多內容" tabindex="-1" hidden>
+        <nav class="home-more-links" aria-label="更多內容" tabindex="-1">
           <a href="posts/index.html">文章</a>
           <a href="playlists.html">我覺得好聽的</a>
           <a href="feedback.html">怎麼說</a>
         </nav>
       </div>
-      <noscript><p>請啟用 JavaScript 來輸入通關密語。</p></noscript>
     </div>
   </main>
 
   <footer class="site-footer">© 2026 Rousong</footer>
   <script>
-    const homeMore = document.querySelector(".home-more");
-    const homeGate = homeMore.querySelector(".home-gate");
-    const homePassphrase = homeGate.querySelector("input");
-    const homeGateStatus = homeGate.querySelector(".home-gate-status");
-    const homeMoreLinks = homeMore.querySelector(".home-more-links");
-    const homeBrand = document.querySelector(".brand");
-    const homeRousongCrumb = document.querySelector("#home-rousong-crumb");
-    const homeFolder = new URLSearchParams(window.location.search).get("folder");
-    const inRousong = homeFolder === "rousong";
-    const rousongSessionKey = "rousong-directory-unlocked";
-    const expectedPassphrase = ".";
+    const localPreview = window.location.protocol === "file:"
+      || ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+    if (localPreview && !document.body.hasAttribute("data-visitor-server")) {
+      const loginLink = document.querySelector(".home-more-link");
+      loginLink.href = new URL(loginLink.getAttribute("href"), "http://127.0.0.1:3000/");
+    }
 
-    function showRousongDirectory() {
-      homeGate.hidden = true;
-      homeMoreLinks.hidden = false;
+    const view = document.body.dataset.view;
+    if (view === "login" || view === "directory") {
+      const homeBrand = document.querySelector(".brand");
       homeBrand.querySelector('[aria-current="page"]').removeAttribute("aria-current");
-      homeRousongCrumb.querySelector("a").setAttribute("aria-current", "page");
-      homeRousongCrumb.hidden = false;
-      homeRousongCrumb.append(homeBrand.querySelector(".brand-cursor"));
-      homeBrand.classList.add("brand-path");
-      window.animateBrand?.(homeBrand);
-      homeMoreLinks.focus({ preventScroll: true });
-    }
 
-    function hasRousongSession() {
-      try {
-        return sessionStorage.getItem(rousongSessionKey) === "true";
-      } catch {
-        return false;
-      }
-    }
-
-    homePassphrase.addEventListener("input", () => {
-      homePassphrase.removeAttribute("aria-invalid");
-      homeGateStatus.textContent = "";
-    });
-
-    homeGate.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      if (homePassphrase.value.trim() !== expectedPassphrase) {
-        homePassphrase.setAttribute("aria-invalid", "true");
-        homeGateStatus.textContent = "不太對";
-        homePassphrase.focus();
-        homePassphrase.select();
-        return;
-      }
-
-      homePassphrase.value = "";
-      try {
-        sessionStorage.setItem(rousongSessionKey, "true");
-      } catch {
-        showRousongDirectory();
-        return;
-      }
-      if (inRousong) {
-        showRousongDirectory();
+      if (view === "login") {
+        homeBrand.querySelector(".brand-name").setAttribute("data-static-brand-name", "");
+        const input = document.querySelector("#home-username");
+        const status = document.querySelector("#home-gate-status");
+        input.addEventListener("input", () => {
+          status.textContent = "";
+        });
+        input.focus({ preventScroll: true });
       } else {
-        window.location.replace("index.html?folder=rousong");
-      }
-    });
-
-    if (inRousong || homeFolder === "passphrase") {
-      document.querySelector(".home-more-link").hidden = true;
-      homeMore.hidden = false;
-      if (inRousong && hasRousongSession()) {
-        showRousongDirectory();
-      } else {
-        homePassphrase.focus({ preventScroll: true });
+        const rousongCrumb = document.querySelector("#home-rousong-crumb");
+        rousongCrumb.querySelector("a").setAttribute("aria-current", "page");
+        rousongCrumb.hidden = false;
+        rousongCrumb.append(homeBrand.querySelector(".brand-cursor"));
+        homeBrand.classList.add("brand-path");
+        document.querySelector(".home-more-links").focus({ preventScroll: true });
       }
     }
   </script>
