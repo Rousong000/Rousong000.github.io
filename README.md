@@ -51,15 +51,26 @@ npx wrangler@4 deploy
 
 ### 管理線上名單
 
-在 Cloudflare 控制台開啟 **D1 SQL Database → rousong-visitors → Console**。將下方的「新用戶名」換成實際名稱，再執行要用的指令。
+在終端機進入網站資料夾並執行 `node cloudflare/manage-visitors.mjs`，即可選擇查看全部、新增、移除或查詢特定用戶。選 `5` 後輸入用戶名，就能編輯該列的 `#` 備註，留空可清除。這個工具使用 Wrangler 已登入的 Cloudflare 帳戶。
+
+```sh
+node cloudflare/manage-visitors.mjs list
+node cloudflare/manage-visitors.mjs find '用戶名'
+node cloudflare/manage-visitors.mjs add '新用戶名'
+node cloudflare/manage-visitors.mjs remove '用戶名'
+node cloudflare/manage-visitors.mjs note '用戶名' '備註內容'
+```
+
+也可以在 Cloudflare 控制台開啟 **D1 SQL Database → rousong-visitors → Console**。
 
 ```sql
 SELECT username FROM visitors ORDER BY username;
+SELECT username FROM visitors WHERE username = '用戶名';
 INSERT OR IGNORE INTO visitors (username) VALUES ('新用戶名');
 DELETE FROM visitors WHERE username = '新用戶名';
 ```
 
-線上登入讀取 D1 名單，本機 `visitors.mjs` 管理 SQLite 名單及備註。移除線上用戶後，該用戶下次開啟受限頁面時會回到登入頁。[Cloudflare D1 查詢說明](https://developers.cloudflare.com/d1/best-practices/query-d1/)
+線上登入只核對 D1 名單中的 username。管理選單的 `#` 備註存放在這台電腦的 `data/visitors.sqlite`。同一個 username 原有的本機備註也會顯示在名單裡。移除線上用戶後，該用戶下次開啟受限頁面時會回到登入頁。[Cloudflare D1 查詢說明](https://developers.cloudflare.com/d1/best-practices/query-d1/)
 
 ### GitHub Pages 入口
 

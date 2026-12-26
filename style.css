@@ -544,6 +544,26 @@ h1 {
 }
 
 @media (max-width: 37.5rem) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 3.75rem;
+    column-gap: 0.5rem;
+  }
+
+  .brand {
+    gap: 0.2rem 0;
+    line-height: 1.25;
+  }
+
+  .brand-path {
+    font-size: 0.8125rem;
+  }
+
+  .site-header nav:has(> .site-menu) {
+    gap: 0;
+  }
+
   .year-group {
     grid-template-columns: 1fr;
     gap: 0.1rem;

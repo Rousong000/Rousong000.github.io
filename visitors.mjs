@@ -6,6 +6,12 @@ import { normalizeUsername } from "./site-routing.mjs";
 
 export { normalizeUsername };
 
+export function normalizeVisitorNote(value) {
+  if (value === undefined) return undefined;
+  const note = value.trim();
+  return note.length <= 200 && !/[\p{Cc}]/u.test(note) ? note : null;
+}
+
 export function openVisitorDatabase() {
   const file = process.env.ROUSONG_DB_PATH ?? fileURLToPath(new URL("./data/visitors.sqlite", import.meta.url));
   mkdirSync(dirname(file), { recursive: true, mode: 0o700 });
@@ -23,6 +29,10 @@ export function openVisitorDatabase() {
         token_hash TEXT PRIMARY KEY,
         username TEXT NOT NULL REFERENCES visitors(username) ON DELETE CASCADE,
         expires_at INTEGER NOT NULL
+      ) STRICT;
+      CREATE TABLE IF NOT EXISTS online_visitor_notes (
+        username TEXT PRIMARY KEY,
+        note TEXT NOT NULL
       ) STRICT;
       CREATE INDEX IF NOT EXISTS sessions_by_visitor ON sessions(username);
       CREATE INDEX IF NOT EXISTS sessions_by_expiry ON sessions(expires_at);
@@ -42,8 +52,7 @@ export function openVisitorDatabase() {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [, , command, input, remark, ...extra] = process.argv;
   const username = normalizeUsername(input);
-  const note = remark?.trim();
-  const validNote = note === undefined || (note.length <= 200 && !/[\p{Cc}]/u.test(note));
+  const note = normalizeVisitorNote(remark);
 
   if (command === "list" && (input === undefined || input === "--notes") && remark === undefined) {
     const db = openVisitorDatabase();
@@ -56,7 +65,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       }
     }
     db.close();
-  } else if (command === "add" && username && validNote && extra.length === 0) {
+  } else if (command === "add" && username && note !== null && extra.length === 0) {
     const db = openVisitorDatabase();
     if (note === undefined) {
       const result = db.prepare("INSERT OR IGNORE INTO visitors (username) VALUES (?)").run(username);
