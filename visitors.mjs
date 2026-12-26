@@ -2,11 +2,9 @@ import { mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
+import { normalizeUsername } from "./site-routing.mjs";
 
-export function normalizeUsername(value) {
-  const username = value?.trim().normalize("NFC") ?? "";
-  return username.length <= 64 && !/[\p{Cc}\p{Cf}]/u.test(username) ? username : "";
-}
+export { normalizeUsername };
 
 export function openVisitorDatabase() {
   const file = process.env.ROUSONG_DB_PATH ?? fileURLToPath(new URL("./data/visitors.sqlite", import.meta.url));

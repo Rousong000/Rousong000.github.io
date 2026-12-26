@@ -1,6 +1,6 @@
 # Rousong000.github.io
 
-首頁公開。SQLite 名單中的用戶名可以登入 Rousong 目錄，瀏覽文章、我覺得好聽的、怎麼說與關於。每次請求都會核對伺服器上的登入狀態。用戶名區分大小寫，知道名單內的名稱就能登入。
+首頁與首頁連出的「關於」公開。SQLite 名單中的用戶名可以登入 Rousong 目錄，瀏覽文章、我覺得好聽的、怎麼說與站內版的「關於」。伺服器會在每次開啟受限頁面時核對登入狀態。用戶名區分大小寫，知道名單內的名稱就能登入。
 
 ## 本機啟動
 
@@ -26,6 +26,49 @@ node visitors.mjs remove '範例用戶名'
 
 ## 發布
 
-登入版需要可執行 Node.js 的主機、HTTPS 和可持久保存 SQLite 的磁碟。以 `ROUSONG_ORIGIN` 設定訪客使用的完整 HTTPS 網址，以 `ROUSONG_HOST` 和 `ROUSONG_PORT` 設定服務監聽位置。
+登入版可使用支援 Node.js 與持久化 SQLite 的 HTTPS 主機，也可以使用 Cloudflare Workers 和 D1 的免費方案。[Cloudflare D1 費用與限額](https://developers.cloudflare.com/d1/platform/pricing/)
 
-GitHub Pages 只提供靜態頁面。正式啟用登入版時，也需要處理舊的公開 GitHub Pages 和公開儲存庫中的內容，才能封住原有的公開入口。[GitHub Pages 官方說明](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+### Cloudflare Workers 和 D1
+
+登入 Cloudflare 後建立 D1 資料庫，將建立時回傳的 UUID 填入 `wrangler.toml` 的 `database_id`。
+
+```sh
+npx wrangler@4 login
+npx wrangler@4 d1 create rousong-visitors
+```
+
+將用戶名產生為本機的匯入檔、建立 D1 資料表，再部署後端。匯入會新增用戶名，備註留在本機資料庫。
+
+```sh
+sqlite3 -readonly data/visitors.sqlite \
+  "SELECT 'INSERT OR IGNORE INTO visitors (username) VALUES (' || quote(username) || ');' FROM visitors;" \
+  > data/cloudflare-visitors.sql
+npx wrangler@4 d1 execute rousong-visitors --remote --file=cloudflare/schema.sql
+npx wrangler@4 d1 execute rousong-visitors --remote --file=data/cloudflare-visitors.sql
+node cloudflare/prepare-assets.mjs
+npx wrangler@4 deploy
+```
+
+### 管理線上名單
+
+在 Cloudflare 控制台開啟 **D1 SQL Database → rousong-visitors → Console**。將下方的「新用戶名」換成實際名稱，再執行要用的指令。
+
+```sql
+SELECT username FROM visitors ORDER BY username;
+INSERT OR IGNORE INTO visitors (username) VALUES ('新用戶名');
+DELETE FROM visitors WHERE username = '新用戶名';
+```
+
+線上登入讀取 D1 名單，本機 `visitors.mjs` 管理 SQLite 名單及備註。移除線上用戶後，該用戶下次開啟受限頁面時會回到登入頁。[Cloudflare D1 查詢說明](https://developers.cloudflare.com/d1/best-practices/query-d1/)
+
+### GitHub Pages 入口
+
+使用分支發布的 GitHub Pages 由 `_config.yml` 排除受限頁面和伺服器檔案。首頁的 `visitor-origin` 指向線上的登入服務。
+
+後端網址部署完成後，產生 GitHub Pages 的公開入口。將範例網址換成部署回傳的 HTTPS 網址，並使用 GitHub Pages 的發布流程上傳 `.github-pages/` 產物。
+
+```sh
+node cloudflare/prepare-pages.mjs 'https://rousong.example.workers.dev'
+```
+
+產物只包含首頁、公開的「關於」和必要的圖片及樣式。原本已公開的文章和歌單檔案也需要從公開的 GitHub Pages 與儲存庫入口收回，線上名單限制才能涵蓋這些內容。[GitHub Pages 官方說明](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)

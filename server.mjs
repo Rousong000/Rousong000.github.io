@@ -1,7 +1,11 @@
 import { createHash, randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
-import { normalizeUsername, openVisitorDatabase } from "./visitors.mjs";
+import { openVisitorDatabase } from "./visitors.mjs";
+import {
+  attemptWindow, checkSessionSQL, directoryPage, insertSessionSQL, loginPage,
+  maxAttempts, normalizeUsername, renderHome, resolveSitePage, sessionSeconds
+} from "./site-routing.mjs";
 
 const host = process.env.ROUSONG_HOST ?? "127.0.0.1";
 const port = Number(process.env.ROUSONG_PORT ?? 3000);
@@ -12,23 +16,12 @@ if (!secure && !["127.0.0.1", "localhost", "::1"].includes(host)) {
 }
 
 const cookieName = secure ? "__Host-rousong-session" : "rousong-session";
-const sessionSeconds = 8 * 60 * 60;
-const loginPage = "/index.html?folder=login";
-const directoryPage = "/index.html?folder=rousong";
 const db = openVisitorDatabase();
 const siteRoot = new URL("./", import.meta.url);
-const insertSession = db.prepare(`
-  INSERT INTO sessions (token_hash, username, expires_at)
-  SELECT ?, username, ? FROM visitors WHERE username = ?
-`);
-const checkSession = db.prepare(`
-  SELECT 1 FROM sessions JOIN visitors USING (username)
-  WHERE token_hash = ? AND expires_at > ?
-`);
+const insertSession = db.prepare(insertSessionSQL);
+const checkSession = db.prepare(checkSessionSQL);
 const deleteExpired = db.prepare("DELETE FROM sessions WHERE expires_at <= ?");
 const attempts = new Map();
-const attemptWindow = 60_000;
-const maxAttempts = 12;
 
 setInterval(() => {
   const now = Date.now();
@@ -37,21 +30,6 @@ setInterval(() => {
   }
   deleteExpired.run(now);
 }, attemptWindow).unref();
-
-const publicAssets = new Map([
-  ["/style.css", ["style.css", "text/css; charset=utf-8"]],
-  ["/theme.js", ["theme.js", "text/javascript; charset=utf-8"]],
-  ["/brand.js", ["brand.js", "text/javascript; charset=utf-8"]],
-  ["/menu.js", ["menu.js", "text/javascript; charset=utf-8"]]
-]);
-const privateAssets = new Map([
-  ["/about.html", ["about.html", "text/html; charset=utf-8"]],
-  ["/feedback.html", ["feedback.html", "text/html; charset=utf-8"]],
-  ["/playlists.html", ["playlists.html", "text/html; charset=utf-8"]],
-  ["/images/about-photo.jpg", ["images/about-photo.jpg", "image/jpeg"]],
-  ["/images/feedback-flowers.png", ["images/feedback-flowers.png", "image/png"]],
-  ["/posts/", ["posts/index.html", "text/html; charset=utf-8"]]
-]);
 
 function sessionHash(token) {
   return createHash("sha256").update(token).digest("hex");
@@ -80,9 +58,7 @@ function redirect(response, location) {
 
 async function showHome(response, view, status = 200, message = "") {
   const template = await readFile(new URL("index.html", siteRoot), "utf8");
-  const html = template
-    .replace('<body data-view="home">', `<body data-view="${view}" data-visitor-server>`)
-    .replace("<!-- login-status -->", message);
+  const html = renderHome(template, view, message);
   response.writeHead(status, { "Content-Type": "text/html; charset=utf-8" }).end(html);
 }
 
@@ -125,7 +101,7 @@ async function login(request, response) {
   redirect(response, directoryPage);
 }
 
-async function sendFile(response, [file, type]) {
+async function sendFile(response, { file, type }) {
   const data = await readFile(new URL(file, siteRoot));
   response.writeHead(200, { "Content-Type": type }).end(data);
 }
@@ -141,36 +117,12 @@ async function route(request, response) {
     response.writeHead(405).end();
     return;
   }
-  if (path === "/" || path === "/index.html") {
-    const folder = url.searchParams.get("folder");
-    if (folder === "rousong" && !signedIn(request)) {
-      redirect(response, loginPage);
-      return;
-    }
-    let view = "home";
-    if (folder === "rousong") view = "directory";
-    if (folder === "login" || folder === "passphrase") view = "login";
-    await showHome(response, view);
-    return;
-  }
-  if (publicAssets.has(path)) {
-    await sendFile(response, publicAssets.get(path));
-    return;
-  }
-
-  const post = /^\/posts\/[a-zA-Z0-9_-]+\.html$/.test(path) && [path.slice(1), "text/html; charset=utf-8"];
-  const privateFile = privateAssets.get(path) || post;
-  if (privateFile || path === "/posts") {
-    if (!signedIn(request)) {
-      redirect(response, loginPage);
-    } else if (path === "/posts") {
-      redirect(response, "/posts/");
-    } else {
-      await sendFile(response, privateFile);
-    }
-    return;
-  }
-  response.writeHead(404).end("找不到這個頁面。");
+  const page = resolveSitePage(url);
+  if (!page) response.writeHead(404).end("找不到這個頁面。");
+  else if (page.restricted && !signedIn(request)) redirect(response, loginPage);
+  else if (page.redirect) redirect(response, page.redirect);
+  else if (page.view) await showHome(response, page.view);
+  else await sendFile(response, page);
 }
 
 const server = createServer({ requestTimeout: 15_000 }, (request, response) => {

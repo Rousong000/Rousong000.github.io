@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Rousong 的個人部落格，收錄學習筆記與練習作品。">
+  <meta name="visitor-origin" content="https://rousong.rousong000.workers.dev">
   <title>Rousong</title>
   <link rel="stylesheet" href="style.css?v=breadcrumb-3">
   <style>
@@ -147,7 +148,7 @@
         </span>
       </div>
       <nav aria-label="主選單">
-        <a href="about.html">關於</a>
+        <a id="home-about-link" href="about.html">關於</a>
         <button class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" title="深色模式" hidden>
           <span aria-hidden="true"></span>
         </button>
@@ -160,6 +161,7 @@
       <h1>苜蓿巷三號</h1>
       <p>Je pense, donc je suis — René Descartes</p>
       <a class="home-more-link" href="index.html?folder=login">了解更多</a>
+      <p id="online-login-status" role="status" hidden>線上登入服務尚未開放。</p>
       <div class="home-more">
         <form class="home-gate" method="post" action="/login">
           <div class="home-gate-controls">
@@ -181,9 +183,21 @@
   <script>
     const localPreview = window.location.protocol === "file:"
       || ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
-    if (localPreview && !document.body.hasAttribute("data-visitor-server")) {
+    if (!document.body.hasAttribute("data-visitor-server")) {
       const loginLink = document.querySelector(".home-more-link");
-      loginLink.href = new URL(loginLink.getAttribute("href"), "http://127.0.0.1:3000/");
+      const visitorOrigin = document.querySelector('meta[name="visitor-origin"]').content;
+      const folder = new URLSearchParams(window.location.search).get("folder");
+      const openingLogin = ["login", "passphrase", "rousong"].includes(folder);
+
+      if (localPreview) {
+        loginLink.href = new URL(loginLink.getAttribute("href"), "http://127.0.0.1:3000/");
+      } else if (visitorOrigin.startsWith("https://") && visitorOrigin !== window.location.origin) {
+        loginLink.href = new URL(loginLink.getAttribute("href"), visitorOrigin);
+        if (openingLogin) window.location.replace(loginLink.href);
+      } else if (openingLogin) {
+        document.body.dataset.view = "unavailable";
+        document.querySelector("#online-login-status").hidden = false;
+      }
     }
 
     const view = document.body.dataset.view;
@@ -200,6 +214,7 @@
         });
         input.focus({ preventScroll: true });
       } else {
+        document.querySelector("#home-about-link").href = "about.html?menu=inside";
         const rousongCrumb = document.querySelector("#home-rousong-crumb");
         rousongCrumb.querySelector("a").setAttribute("aria-current", "page");
         rousongCrumb.hidden = false;

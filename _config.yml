@@ -1,0 +1,12 @@
+exclude:
+  - README.md
+  - cloudflare/
+  - data/
+  - server.mjs
+  - site-routing.mjs
+  - visitors.mjs
+  - wrangler.toml
+  - posts/
+  - feedback.html
+  - playlists.html
+  - images/feedback-flowers.png

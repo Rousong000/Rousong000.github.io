@@ -1,11 +1,11 @@
 const siteMenu = document.querySelector(".site-menu");
+const menuContext = new URLSearchParams(window.location.search).get("menu");
+
+for (const item of document.querySelectorAll("[data-menu-context]")) {
+  item.hidden = item.dataset.menuContext !== menuContext;
+}
 
 if (siteMenu) {
-  const menuContext = siteMenu.dataset.menuContext;
-  if (menuContext) {
-    siteMenu.hidden = new URLSearchParams(window.location.search).get("menu") !== menuContext;
-  }
-
   const menuToggle = siteMenu.querySelector("summary");
 
   document.addEventListener("click", (event) => {
