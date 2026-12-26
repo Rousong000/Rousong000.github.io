@@ -6,7 +6,10 @@ exclude:
   - site-routing.mjs
   - visitors.mjs
   - wrangler.toml
+  - app.webmanifest
   - posts/
   - feedback.html
   - playlists.html
   - images/feedback-flowers.png
+  - images/app-192.png
+  - images/app-512.png

@@ -9,8 +9,8 @@ await mkdir(new URL("posts/", output), { recursive: true });
 const posts = await readdir(new URL("posts/", root), { withFileTypes: true });
 const files = [
   "index.html", "about.html", "feedback.html", "playlists.html",
-  "style.css", "theme.js", "brand.js", "menu.js",
-  "images/about-photo.jpg", "images/feedback-flowers.png",
+  "style.css", "theme.js", "brand.js", "menu.js", "app.webmanifest",
+  "images/about-photo.jpg", "images/feedback-flowers.png", "images/app-192.png", "images/app-512.png",
   ...posts.filter(file => file.isFile() && /^[A-Za-z0-9_-]+\.html$/.test(file.name))
     .map(file => "posts/" + file.name)
 ];

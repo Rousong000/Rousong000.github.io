@@ -20,6 +20,7 @@ export function normalizeUsername(value) {
 
 export function renderHome(template, view, message = "") {
   return template
+    .replace("</head>", '  <link rel="manifest" href="/app.webmanifest">\n</head>')
     .replace('<body data-view="home">', `<body data-view="${view}" data-visitor-server>`)
     .replace("<!-- login-status -->", message);
 }
@@ -31,6 +32,9 @@ const pages = new Map([
   ["/theme.js", { file: "theme.js", type: javascript }],
   ["/brand.js", { file: "brand.js", type: javascript }],
   ["/menu.js", { file: "menu.js", type: javascript }],
+  ["/app.webmanifest", { file: "app.webmanifest", type: "application/manifest+json; charset=utf-8" }],
+  ["/images/app-192.png", { file: "images/app-192.png", type: "image/png" }],
+  ["/images/app-512.png", { file: "images/app-512.png", type: "image/png" }],
   ["/images/about-photo.jpg", { file: "images/about-photo.jpg", type: "image/jpeg" }],
   ["/images/feedback-flowers.png", { file: "images/feedback-flowers.png", type: "image/png", restricted: true }],
   ["/feedback.html", { file: "feedback.html", type: html, restricted: true }],

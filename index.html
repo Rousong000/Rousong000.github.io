@@ -193,7 +193,14 @@
         loginLink.href = new URL(loginLink.getAttribute("href"), "http://127.0.0.1:3000/");
       } else if (visitorOrigin.startsWith("https://") && visitorOrigin !== window.location.origin) {
         loginLink.href = new URL(loginLink.getAttribute("href"), visitorOrigin);
-        if (openingLogin) window.location.replace(loginLink.href);
+        const appWindow = window.matchMedia("(display-mode: standalone)").matches
+          || window.navigator.standalone === true;
+        if (appWindow) {
+          loginLink.target = "_blank";
+          loginLink.rel = "noopener";
+        } else if (openingLogin) {
+          window.location.replace(loginLink.href);
+        }
       } else if (openingLogin) {
         document.body.dataset.view = "unavailable";
         document.querySelector("#online-login-status").hidden = false;
